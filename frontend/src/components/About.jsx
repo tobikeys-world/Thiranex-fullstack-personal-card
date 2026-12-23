@@ -10,20 +10,28 @@ function About() {
 
                 <div className="about-content">
                     <p>
-                        I'm Oluwatobi Emmanuel Oluwagbohun, a Frontend / Full-Stack
-                        Developer passionate about building responsive and practical web
-                        applications.
+                        I'm Oluwatobi Emmanuel Oluwagbohun, a Full-Stack
+                        Developer interested in building responsive,
+                        practical, and user-focused web applications.
                     </p>
 
                     <p>
-                        I work with modern JavaScript technologies across both the
-                        frontend and backend, turning ideas into functional digital
-                        experiences.
+                        I work with JavaScript technologies across the
+                        frontend and backend, including React, Node.js,
+                        Express.js, MongoDB, and PostgreSQL.
                     </p>
 
                     <p>
-                        I enjoy learning, solving problems, debugging applications, and
-                        continuously improving my software development skills.
+                        I'm also developing my Data Analytics skills using
+                        Python, Pandas, NumPy, and data visualization tools
+                        to explore datasets, identify trends, and communicate
+                        meaningful findings.
+                    </p>
+
+                    <p>
+                        I enjoy solving problems, learning new technologies,
+                        and building solutions that turn ideas and data
+                        into practical results.
                     </p>
                 </div>
             </div>

@@ -3,6 +3,12 @@ const router = express.Router();
 
 const Project = require("../models/project");
 
+const allowedCategories = [
+    "frontend",
+    "full-stack",
+    "data-analytics",
+];
+
 // GET all projects
 router.get("/", async (req, res) => {
     try {
@@ -44,10 +50,9 @@ router.post("/", async (req, res) => {
             });
         }
 
-        if (!["frontend", "full-stack"].includes(category)) {
+        if (!allowedCategories.includes(category)) {
             return res.status(400).json({
-                message:
-                    "Category must be either frontend or full-stack",
+                message: "Invalid project category",
             });
         }
 

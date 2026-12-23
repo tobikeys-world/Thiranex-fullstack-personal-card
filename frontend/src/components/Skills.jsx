@@ -13,6 +13,14 @@ const skills = [
     "SQL",
     "REST APIs",
     "JWT Authentication",
+    "Python",
+    "Pandas",
+    "NumPy",
+    "Matplotlib",
+    "Seaborn",
+    "Microsoft Excel",
+    "Exploratory Data Analysis",
+    "Data Visualization",
     "Git & GitHub",
 ];
 
@@ -23,17 +31,14 @@ function Skills() {
                 <h2 className="section-title">Skills</h2>
 
                 <p className="section-subtitle">
-                    Technologies and tools I use to build
-                    modern web applications and database-driven
-                    systems.
+                    Technologies and tools I use for full-stack
+                    web development, database management,
+                    and data analysis.
                 </p>
 
                 <div className="skills-grid">
                     {skills.map((skill) => (
-                        <div
-                            className="skill-card"
-                            key={skill}
-                        >
+                        <div className="skill-card" key={skill}>
                             {skill}
                         </div>
                     ))}

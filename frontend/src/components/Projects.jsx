@@ -18,15 +18,13 @@ function Projects() {
                     (project, index, array) =>
                         index ===
                         array.findIndex(
-                            (item) =>
-                                item.title === project.title
+                            (item) => item.title === project.title
                         )
                 );
 
                 setProjects(uniqueProjects);
             } catch (err) {
                 console.error("Failed to fetch projects:", err);
-
                 setError("Unable to load projects.");
             } finally {
                 setLoading(false);
@@ -36,215 +34,170 @@ function Projects() {
         fetchProjects();
     }, []);
 
+    // Filter projects by category
     const filteredProjects =
         activeCategory === "all"
             ? projects
             : projects.filter(
-                (project) =>
-                    project.category === activeCategory
+                (project) => project.category === activeCategory
             );
 
-    const sortedProjects = [...filteredProjects].sort(
-        (a, b) => {
-            if (
-                a.title ===
-                "Service Request Dashboard"
-            ) {
-                return -1;
-            }
-
-            if (
-                b.title ===
-                "Service Request Dashboard"
-            ) {
-                return 1;
-            }
-
-            return 0;
+    // Keep Service Request Dashboard at the top
+    const sortedProjects = [...filteredProjects].sort((a, b) => {
+        if (a.title === "Service Request Dashboard") {
+            return -1;
         }
-    );
+
+        if (b.title === "Service Request Dashboard") {
+            return 1;
+        }
+
+        return 0;
+    });
+
+    // Project category filters
+    const categories = [
+        { value: "all", label: "All" },
+        { value: "frontend", label: "Frontend" },
+        { value: "full-stack", label: "Full-Stack" },
+        { value: "data-analytics", label: "Data Analytics" },
+    ];
 
     return (
-        <section
-            className="projects"
-            id="projects"
-        >
+        <section className="projects" id="projects">
             <div className="section-container">
                 <h2 className="section-title">
                     My Projects
                 </h2>
 
                 <p className="section-subtitle">
-                    A selection of frontend and
-                    full-stack applications I've built.
+                    A selection of my full-stack applications,
+                    frontend projects, and data analytics work.
                 </p>
 
+                {/* Project Category Filters */}
                 <div className="project-filters">
-                    <button
-                        type="button"
-                        className={`filter-btn ${activeCategory === "all"
-                                ? "active"
-                                : ""
-                            }`}
-                        onClick={() =>
-                            setActiveCategory("all")
-                        }
-                    >
-                        All
-                    </button>
-
-                    <button
-                        type="button"
-                        className={`filter-btn ${activeCategory === "frontend"
-                                ? "active"
-                                : ""
-                            }`}
-                        onClick={() =>
-                            setActiveCategory(
-                                "frontend"
-                            )
-                        }
-                    >
-                        Frontend
-                    </button>
-
-                    <button
-                        type="button"
-                        className={`filter-btn ${activeCategory ===
-                                "full-stack"
-                                ? "active"
-                                : ""
-                            }`}
-                        onClick={() =>
-                            setActiveCategory(
-                                "full-stack"
-                            )
-                        }
-                    >
-                        Full-Stack
-                    </button>
+                    {categories.map((category) => (
+                        <button
+                            type="button"
+                            key={category.value}
+                            className={`filter-btn ${activeCategory === category.value
+                                    ? "active"
+                                    : ""
+                                }`}
+                            onClick={() =>
+                                setActiveCategory(category.value)
+                            }
+                        >
+                            {category.label}
+                        </button>
+                    ))}
                 </div>
 
+                {/* Loading Message */}
                 {loading && (
                     <p className="projects-message">
                         Loading projects...
                     </p>
                 )}
 
+                {/* Error Message */}
                 {error && (
                     <p className="projects-message error">
                         {error}
                     </p>
                 )}
 
+                {/* Empty State */}
                 {!loading &&
                     !error &&
                     sortedProjects.length === 0 && (
                         <p className="projects-message">
-                            No projects found in this
-                            category.
+                            No projects found in this category.
                         </p>
                     )}
 
+                {/* Project Cards */}
                 {!loading &&
                     !error &&
                     sortedProjects.length > 0 && (
                         <div className="projects-grid">
-                            {sortedProjects.map(
-                                (project) => (
-                                    <article
-                                        className="project-card"
-                                        key={project._id}
-                                    >
-                                        {project.image && (
-                                            <div className="project-image">
-                                                <img
-                                                    src={
-                                                        project.image
-                                                    }
-                                                    alt={
-                                                        project.title
-                                                    }
-                                                />
-                                            </div>
-                                        )}
-
-                                        <div className="project-card-content">
-                                            <div className="project-card-header">
-                                                <h3>
-                                                    {
-                                                        project.title
-                                                    }
-                                                </h3>
-
-                                                <span className="project-category">
-                                                    {project.category ===
-                                                        "full-stack"
-                                                        ? "Full-Stack"
-                                                        : "Frontend"}
-                                                </span>
-                                            </div>
-
-                                            <p>
-                                                {
-                                                    project.description
-                                                }
-                                            </p>
-
-                                            {project.technologies &&
-                                                project
-                                                    .technologies
-                                                    .length >
-                                                0 && (
-                                                    <div className="technologies">
-                                                        {project.technologies.map(
-                                                            (
-                                                                technology
-                                                            ) => (
-                                                                <span
-                                                                    className="tech"
-                                                                    key={
-                                                                        technology
-                                                                    }
-                                                                >
-                                                                    {
-                                                                        technology
-                                                                    }
-                                                                </span>
-                                                            )
-                                                        )}
-                                                    </div>
-                                                )}
-
-                                            <div className="project-links">
-                                                {project.githubLink && (
-                                                    <a
-                                                        href={
-                                                            project.githubLink
-                                                        }
-                                                        target="_blank"
-                                                        rel="noreferrer"
-                                                    >
-                                                        GitHub
-                                                    </a>
-                                                )}
-
-                                                {project.liveLink && (
-                                                    <a
-                                                        href={
-                                                            project.liveLink
-                                                        }
-                                                        target="_blank"
-                                                        rel="noreferrer"
-                                                    >
-                                                        Live Demo
-                                                    </a>
-                                                )}
-                                            </div>
+                            {sortedProjects.map((project) => (
+                                <article
+                                    className="project-card"
+                                    key={project._id}
+                                >
+                                    {project.image && (
+                                        <div className="project-image">
+                                            <img
+                                                src={project.image}
+                                                alt={project.title}
+                                            />
                                         </div>
-                                    </article>
-                                )
-                            )}
+                                    )}
+
+                                    <div className="project-card-content">
+                                        <div className="project-card-header">
+                                            <h3>
+                                                {project.title}
+                                            </h3>
+
+                                            <span className="project-category">
+                                                {project.category ===
+                                                    "full-stack"
+                                                    ? "Full-Stack"
+                                                    : project.category ===
+                                                        "data-analytics"
+                                                        ? "Data Analytics"
+                                                        : "Frontend"}
+                                            </span>
+                                        </div>
+
+                                        <p>
+                                            {project.description}
+                                        </p>
+
+                                        {project.technologies &&
+                                            project.technologies.length >
+                                            0 && (
+                                                <div className="technologies">
+                                                    {project.technologies.map(
+                                                        (technology) => (
+                                                            <span
+                                                                className="tech"
+                                                                key={technology}
+                                                            >
+                                                                {technology}
+                                                            </span>
+                                                        )
+                                                    )}
+                                                </div>
+                                            )}
+
+                                        <div className="project-links">
+                                            {project.githubLink && (
+                                                <a
+                                                    href={project.githubLink}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                >
+                                                    GitHub
+                                                </a>
+                                            )}
+
+                                            {project.liveLink && (
+                                                <a
+                                                    href={project.liveLink}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                >
+                                                    Live Demo
+                                                </a>
+                                            )}
+                                        </div>
+                                    </div>
+                                </article>
+                            ))}
                         </div>
                     )}
             </div>

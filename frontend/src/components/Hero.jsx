@@ -12,11 +12,12 @@ function Hero() {
                         <span>Oluwagbohun</span>
                     </h1>
 
-                    <h2>Frontend / Full-Stack Developer</h2>
+                    <h2>Full-Stack Developer | Data Analytics</h2>
 
                     <p className="hero-description">
-                        I build responsive and user-focused web applications with modern
-                        frontend and backend technologies.
+                        I build responsive, database-driven web applications
+                        and explore data using Python to uncover insights,
+                        identify patterns, and support better decisions.
                     </p>
 
                     <div className="hero-buttons">

@@ -22,7 +22,7 @@ const projectSchema = new mongoose.Schema(
         category: {
             type: String,
             required: true,
-            enum: ["frontend", "full-stack"],
+            enum: ["frontend", "full-stack", "data-analytics"],
             default: "frontend",
         },
 
